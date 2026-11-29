@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- «Мост»: арочный мост над водой. Общий стиль значков — в kit, docs/design.md («Значок приложения»). -->
+  <rect width="1024" height="1024" rx="224" fill="#15232D"/>
+  <!-- Подвесы от арки к полотну -->
+  <rect x="360" y="320" width="24" height="200" rx="12" fill="#93A3AD"/>
+  <rect x="500" y="290" width="24" height="230" rx="12" fill="#93A3AD"/>
+  <rect x="640" y="320" width="24" height="200" rx="12" fill="#93A3AD"/>
+  <!-- Арка: полукруг, по внутреннему краю — линия -->
+  <path d="M230 540 A282 282 0 0 1 794 540" fill="none" stroke="#F2A25C" stroke-width="72"/>
+  <path d="M255 540 A257 257 0 0 1 769 540" fill="none" stroke="#C26F24" stroke-width="22"/>
+  <!-- Опоры -->
+  <rect x="246" y="580" width="96" height="212" rx="20" fill="#B4C2CA"/>
+  <rect x="682" y="580" width="96" height="212" rx="20" fill="#B4C2CA"/>
+  <!-- Полотно -->
+  <rect x="186" y="510" width="652" height="84" rx="30" fill="#E7EEF1"/>
+  <!-- Вода -->
+  <rect x="292" y="816" width="196" height="28" rx="14" fill="#566671"/>
+  <rect x="536" y="816" width="196" height="28" rx="14" fill="#566671"/>
+</svg>
