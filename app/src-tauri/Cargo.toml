@@ -1,0 +1,41 @@
+[package]
+name = "most-app"
+description = "Мост — синхронизация папок между компьютерами и телефоном"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "most_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+most-core = { path = "../../crates/most-core" }
+# Общий модуль kit 0.13.1 (https://github.com/primus-fixer/kit): ключ базы в хранилище системы,
+# вход по PIN-коду, обмен по Wi-Fi и облако в приложении, значок в трее.
+kit-core = { git = "https://github.com/primus-fixer/kit", rev = "191aa03369dad0544282277106a2321ed6ca88c6" }
+kit-secure = { git = "https://github.com/primus-fixer/kit", rev = "191aa03369dad0544282277106a2321ed6ca88c6" }
+kit-tauri = { git = "https://github.com/primus-fixer/kit", rev = "191aa03369dad0544282277106a2321ed6ca88c6", features = ["tray"] }
+# Облако: страница Яндекс ID, где создают пароль приложения, открывается в браузере.
+tauri-plugin-opener = "2"
+# «Мост» работает в фоне: сказать об этом, когда окно закрыли (позже — о конфликтах).
+tauri-plugin-notification = "2"
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+# Вход по отпечатку.
+tauri-plugin-biometric = "2"
+# QR-код связи по Wi-Fi — камерой телефона.
+tauri-plugin-barcode-scanner = "2"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+# Второй запуск открывает уже работающее окно.
+tauri-plugin-single-instance = "2"
+# «Запускаться вместе с компьютером» — сразу в трей.
+tauri-plugin-autostart = "2"

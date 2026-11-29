@@ -1,0 +1,19 @@
+/* Свой вид приложения — поверх общего из kit (@primus-fixer/kit/ui/styles.css). Правила — docs/design.md в kit. */
+
+/* Галочка настройки (design.md, «Поля и выбор» → «Галочка»): 20 × 20, текст справа через 10,
+   нажимается вся строка. */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.check-row input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--own);
+}
